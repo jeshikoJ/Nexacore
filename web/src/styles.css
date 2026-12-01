@@ -252,3 +252,5 @@ input[type=checkbox], input[type=radio] { accent-color: #000; }
 img, video, canvas { filter: grayscale(1); }
 .twofa img { filter: none; }
 html { color-scheme: light dark; }
+
+.nav-ic, .tool-ic, .brand, .search-pop span { filter: grayscale(1); }
