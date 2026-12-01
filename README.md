@@ -37,7 +37,7 @@ Default login after a fresh install: `admin` / `admin123` — **change it immedi
 scp nexacore.zip root@YOUR_SERVER_IP:/root/
 
 # on the VPS (inside tmux)
-cd /root && rm -rf hostpanel && unzip -o nexacore.zip && cd hostpanel
+cd /root && rm -rf nexacore && unzip -o nexacore.zip && cd nexacore
 bash install.sh
 ```
 

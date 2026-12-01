@@ -59,7 +59,9 @@ Option B — GitHub Actions (recommended). Repo → Settings → Secrets and var
 | User | `AWS_SSH_USER` = `ubuntu` | `AZURE_SSH_USER` = `azureuser` |
 | Private key | `AWS_SSH_KEY` | `AZURE_SSH_KEY` |
 
-Then Actions → **Deploy to AWS** (or **Azure**) → Run workflow. Pushing a tag like `v1.0.0` also triggers both deploys that have secrets set. Because the SSH port is limited to `admin_cidr`, add GitHub's runner access temporarily or run the deploy from your own machine/self-hosted runner. (Hosted runners use changing IPs.)
+Then Actions → **Deploy to AWS** (or **Azure**) → Run workflow. Pushing a tag like `v1.0.0` triggers both deploy workflows.
+
+**Heads-up:** the Terraform setup limits SSH (22) to `admin_cidr`, and GitHub-hosted runners use changing IPs, so the workflow cannot connect. Either (a) temporarily set `admin_cidr = "0.0.0.0/0"` while deploying, then tighten it again, (b) use a self-hosted runner on a machine with an allowed IP, or (c) use Option A from your own PC.
 
 Re-running = upgrade in place; password, sites and data are kept.
 
