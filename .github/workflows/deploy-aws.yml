@@ -1,0 +1,19 @@
+name: Deploy to AWS
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+concurrency: deploy-aws
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.AWS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+      - name: Deploy (install.sh = install or upgrade)
+        run: |
+          bash deploy/scripts/remote-deploy.sh "${{ secrets.AWS_HOST }}" "${{ secrets.AWS_SSH_USER }}" ~/.ssh/deploy_key

@@ -1,0 +1,20 @@
+node_modules/
+web/dist/
+.env
+*.env
+!.env.example
+*.log
+.DS_Store
+*.zip
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*

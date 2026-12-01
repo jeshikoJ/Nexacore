@@ -1,0 +1,4 @@
+region     = "ap-south-1"
+admin_cidr = "YOUR.PUBLIC.IP/32"
+# instance_type = "t3.medium"
+# enable_mail   = false

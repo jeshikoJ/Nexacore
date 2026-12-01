@@ -1,0 +1,4 @@
+location   = "centralindia"
+admin_cidr = "YOUR.PUBLIC.IP/32"
+# vm_size     = "Standard_B2s"
+# enable_mail = false
